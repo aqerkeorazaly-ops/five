@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>JS задачи</title>
+    <style>
+        body { 
+            background: #f4f4f9; 
+        }
+        
+        .item-card {
+             border: 1px solid #ddd; 
+             padding: 10px;
+             margin: 5px 0;
+             }
+        
+        .status-on { 
+            color: green; 
+            font-weight: bold; 
+        }
+        .hidden { 
+            display: none;
+         }
+        .selected { 
+            border: 3px solid #3498db; 
+            background-color: #ebf5fb;
+         }
+        .large-mode { 
+            padding: 30px; 
+            font-size: 20px; 
+        }
+        .badge {
+            background: red;
+             color: white; 
+             border-radius: 50%; 
+             padding: 2px 7px; 
+             font-size: 12px; 
+            }
+        .liked { 
+            color: red; 
+            font-weight: bold;
+         }
+        .unlocked { 
+            color: orange; 
+            font-weight: bold;
+         }
+        .loading { 
+            color: blue; 
+         }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <p id="status-text">Status: OFF</p>
+        <button id="status-btn">Переключить статус</button>
+    </div>
+
+    <div class="card">
+        <p id="warn-msg" class="hidden">⚠️ Warning message</p>
+        <button id="warn-btn">Show / Hide Warning</button>
+    </div>
+
+    <div class="card" id="info-card">
+        <p>Это карточка с информацией</p>
+        <button id="highlight-btn">Select / Unselect</button>
+    </div>
+
+    <div class="card" id="layout-box">
+        <p>Контейнер с текстом</p>
+        <button id="layout-btn">Compact / Large</button>
+    </div>
+
+    <div class="card">
+        <p>Messages <span id="msg-badge" class="badge hidden">1</span></p>
+        <button id="badge-btn">Вкл / Выкл Badge</button>
+    </div>
+
+    <div class="card">
+        <button id="like-btn">🤍 Like</button>
+    </div>
+
+    <div class="card">
+        <p>Короткий текст... <span id="more-text" class="hidden">а вот и секретное продолжение!</span></p>
+        <button id="read-btn">Read more</button>
+    </div>
+
+    <div class="card">
+        <p id="lock-status">🔒 Locked</p>
+        <button id="lock-btn">Открыть / Закрыть</button>
+    </div>
+
+    <div class="card">
+        <div class="item-card">Карточка 1</div>
+        <div class="item-card">Карточка 2</div>
+        <div class="item-card">Карточка 3</div>
+        <button id="visibility-btn">Show / Hide All</button>
+    </div>
+
+    <div class="card">
+        <p id="load-status">Ready</p>
+        <button id="load-btn">Начать загрузку</button>
+    </div>
+
+    <script>
+        const statusText = document.getElementById("status-text");
+        const statusBtn = document.getElementById("status-btn"); 
+        statusBtn.addEventListener("click", () => {
+            statusText.classList.toggle("status-on");
+            if (statusText.classList.contains("status-on")) {
+                statusText.textContent = "Status: ON";
+            } else {
+                statusText.textContent = "Status: OFF";
+            }
+        });
+
+        const warnMsg = document.getElementById("warn-msg");
+        const warnBtn = document.getElementById("warn-btn");
+        warnBtn.addEventListener("click", () => {
+            warnMsg.classList.toggle("hidden");
+        });
+
+        const infoCard = document.getElementById("info-card");
+        const highlightBtn = document.getElementById("highlight-btn");
+        highlightBtn.addEventListener("click", () => {
+            infoCard.classList.toggle("selected");
+        });
+
+
+        const layoutBox = document.getElementById("layout-box");
+        const layoutBtn = document.getElementById("layout-btn");
+        layoutBtn.addEventListener("click", () => {
+            layoutBox.classList.toggle("large-mode"); //
+        });
+
+
+        const msgBadge = document.getElementById("msg-badge");
+        const badgeBtn = document.getElementById("badge-btn");
+        badgeBtn.addEventListener("click", () => {
+            msgBadge.classList.toggle("hidden");
+        });
+
+        
+        const likeBtn = document.getElementById("like-btn");
+        likeBtn.addEventListener("click", () => {
+            likeBtn.classList.toggle("liked");
+            if (likeBtn.classList.contains("liked")) {
+                likeBtn.textContent = "❤️ Liked";
+            } else {
+                likeBtn.textContent = "🤍 Like";
+            }
+        });
+
+
+        const moreText = document.getElementById("more-text");
+        const readBtn = document.getElementById("read-btn");
+        readBtn.addEventListener("click", () => {
+            moreText.classList.toggle("hidden");
+            if (moreText.classList.contains("hidden")) {
+                readBtn.textContent = "Read more"; 
+            } else {
+                readBtn.textContent = "Read less";
+            }
+        });
+
+        const lockStatus = document.getElementById("lock-status");
+        const lockBtn = document.getElementById("lock-btn");
+        lockBtn.addEventListener("click", () => {
+            lockStatus.classList.toggle("unlocked");
+            if (lockStatus.classList.contains("unlocked")) {
+                lockStatus.textContent = "🔓 Unlocked";
+            } else {
+                lockStatus.textContent = "🔒 Locked";
+            }
+        });
+
+        const visibilityBtn = document.getElementById("visibility-btn");
+        const itemCards = document.querySelectorAll(".item-card");
+        visibilityBtn.addEventListener("click", () => {
+            itemCards.forEach(card => {
+                card.classList.toggle("hidden");
+            });
+        });
+
+
+        const loadStatus = document.getElementById("load-status");
+        const loadBtn = document.getElementById("load-btn");
+        loadBtn.addEventListener("click", () => {
+            loadStatus.classList.toggle("loading");
+            if (loadStatus.classList.contains("loading")) {
+                loadStatus.textContent = "Loading...";
+            } else {
+                loadStatus.textContent = "Ready";
+            }
+        });
+    </script>
+</body>
+</html>

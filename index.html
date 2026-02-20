@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 40px;
+        }
+        #message{
+            margin-bottom: 16px;
+        }
+        #btn{
+            padding: 10px 16px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .hint{
+            margin-top: 16px;
+            color: #555;
+        }
+.big{
+    font-size: 32px;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <h1 id="message">Welcome</h1>
+    <button id="btn">Click me</button>
+    <button id="btn">Change Text</button>
+    <button id="styleBtn">Change color</button>
+    <p class="hint">
+        Open Devtools→ Console to see logs
+    </p>
+
+    <h1 id="message">Welcome</h1>
+    <button id="btn">Change Text</button>
+    <button id="btn">Change color</button>
+    <button id="toggleBtn">Show / Hide text</button>
+      <script src="first.js"></script>
+  
+
+  <h2 id="title">Hello</h2>
+<button id="changeBtn">Change text</button>
+
+<script>
+    const title = document.getElementById("title");
+    const changeBtn = document.getElementById("changeBtn");
+
+    changeBtn.addEventListener("click", () => {
+        title.style.backgroundColor = "pink";
+        title.style.border = "2px solid black";
+        title.style.fontSize = "50px";
+        title.style.color = "blue";
+    });
+</script>
+
+<p id = "text9">This is a paragraph</p>
+<button id = "stylebtn">Change color</button>
+<script>
+
+const text9 = document.getElementById("text9");
+const stylebtn = document.getElementById("stylebtn");
+stylebtn.addEventListener("click", ()=>{
+text9.style.color="purple";
+text9.style.fontSize="30px";
+text9.style.backgroundColor="yellow";
+text9.style.border="1px solid black";
+});
+</script>
+
+<p id="text1">Toggle makes things easy</p>
+<button id="sizeBtn">Big / Small</button>
+
+<p id="status" class="red-text">Status: OFF</p>
+<button id="btn1">Переключить статус</button>
+
+<hr>
+
+<button id="btn2">Показать / скрыть</button>
+<div id="warning" class="hidden">⚠️ Warning message</div>
+
+</body>
+</html>
+
+
+    <p id="statusText" class="status-off">Status: OFF</p>
+    <button id="btn1">Toggle Status</button>
+
+    <hr>
+
+    <button id="btn2">Toggle Warning</button>
+    <p id="warning" class="hidden">⚠️ Warning message</p>
+
+    <script src="first.js"></script>
+
+
+
+    
